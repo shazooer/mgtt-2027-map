@@ -2,8 +2,17 @@
 
 Interactive map for the **2027 Motorcycle Grand Tour of Texas**: 50 regular + 5 alternate stops
 across Texas, regional loop routes, and Plan A/B/C season itineraries (pick a plan in the left
-sidebar to highlight its stops and routes). The home pin is shown at MotorcycleGear.com
-(Stop 2) in Plano; the exact home address is not shared.
+sidebar to highlight its stops and routes). All routes start from Plano, TX — the home pin is
+shown at MotorcycleGear.com (Stop 2); the exact home address is not shared.
+
+Features:
+
+- **Hotel recommendations** for the longer multi-day rides (purple bed icon, layer control) —
+  overnight towns from the day-by-day loop plans, with alternates in each popup.
+- **Your starting point**: enter your own address/town and the loop routes' home legs and the
+  season plans (stop order, estimated miles, day chunking, overnight suggestions) rebuild from
+  there. Estimates use road-distance approximations; the exact BRouter tracks are for the
+  Plano start ("Reset to Plano" restores them).
 
 Official tour site: https://motorcyclegrandtouroftexas.com
 
