@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MGTT 2027 - Stop Map</title>
 <style>
 /* required styles */
@@ -1356,10 +1356,27 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .unloc{font-size:12px;color:#777}
   .legend{font-size:12px;line-height:1.5}
   .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:baseline}
-  @media (max-width:640px){#sidebar{width:200px;min-width:170px}}
+  #menuBtn{display:none;position:fixed;top:88px;left:10px;z-index:1200;padding:10px 14px;font-size:14px;font-weight:700;border:1px solid #999;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer}
+  #backdrop{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.45);z-index:1090}
+  #backdrop.show{display:block}
+  .leaflet-popup-content-wrapper{max-width:78vw}
+  @media (max-width:760px){
+    #sidebar{position:fixed;top:0;left:0;height:100vh;height:100dvh;width:min(85vw,320px);min-width:0;z-index:1100;transform:translateX(-105%);transition:transform .25s ease;border-right:1px solid #999;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 12px}
+    #sidebar.open{transform:none;box-shadow:4px 0 18px rgba(0,0,0,.35)}
+    #menuBtn{display:block;top:calc(84px + env(safe-area-inset-top))}
+    .planBtn{padding:12px 10px;font-size:14.5px;margin:4px 0}
+    .stopRow{padding:8px 0;font-size:14px}
+    .stopRow input{width:20px;height:20px;margin:0 4px 0 0}
+    #customAddr{font-size:16px !important;padding:10px !important}
+    .leaflet-control-layers{max-width:72vw}
+    .leaflet-control-layers-expanded{overflow-y:auto;max-height:70vh;max-height:70dvh}
+    h1{font-size:18px}
+  }
 </style>
 </head>
 <body>
+<button id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Plans &amp; stops</button>
+<div id="backdrop"></div>
 <div id="app">
   <aside id="sidebar">
     <h1>MGTT 2027 Stop Map</h1>
@@ -1559,14 +1576,23 @@ if (VFW_POSTS.length) {
   overlay['VFW posts in Texas (' + VFW_POSTS.length + ')'] = vfwGroup;
 }
 
-L.control.layers(baseMaps, overlay, {collapsed: false}).addTo(map);
+// Mobile: sidebar becomes a slide-over drawer; layer control starts collapsed.
+const isMobile = window.matchMedia('(max-width: 760px)').matches;
+const sidebarEl = document.getElementById('sidebar');
+const backdropEl = document.getElementById('backdrop');
+const menuBtnEl = document.getElementById('menuBtn');
+function setDrawer(open){ sidebarEl.classList.toggle('open', open); backdropEl.classList.toggle('show', open); menuBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+menuBtnEl.addEventListener('click', () => setDrawer(!sidebarEl.classList.contains('open')));
+backdropEl.addEventListener('click', () => setDrawer(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+L.control.layers(baseMaps, overlay, {collapsed: isMobile}).addTo(map);
 
 // Season-plan selector: highlight that plan's stops, swap regional loops for its exact per-day BRouter tracks.
 const planLayerGroup = L.layerGroup();
 const tripColors = ['#6a1b9a','#00838f','#ef6c00','#ad1457','#1565c0','#2e7d32','#4527a0','#b71c1c','#283593','#4e342e'];
 function buildPlanButtons(){
   const wrap = document.getElementById('planBtns'); wrap.innerHTML = '';
-  const mk = (key, label) => { const b = document.createElement('button'); b.className = 'planBtn' + (key === currentPlan ? ' active' : ''); b.dataset.plan = key; b.textContent = label; b.addEventListener('click', () => applyPlan(key, true)); wrap.appendChild(b); };
+  const mk = (key, label) => { const b = document.createElement('button'); b.className = 'planBtn' + (key === currentPlan ? ' active' : ''); b.dataset.plan = key; b.textContent = label; b.addEventListener('click', () => { applyPlan(key, true); if (isMobile) setDrawer(false); }); wrap.appendChild(b); };
   mk('ALL', 'All stops + regional loops');
   const names = {A: 'Plan A - Finisher', B: 'Plan B - Balanced + Buffer', C: 'Plan C - Full campaign'};
   Object.keys(PLANS).sort().forEach(k => { const p = PLANS[k]; mk(k, (names[k] || ('Plan ' + k)) + ' - ' + p.qualifying.length + ' stops, ' + p.points + ' pts, ' + (p.exact_miles ?? p.est_miles) + ' mi'); });
@@ -1633,7 +1659,7 @@ Object.keys(REGION_TITLES).forEach(region => {
     });
     const lab = document.createElement('label'); lab.htmlFor = cb.id;
     lab.innerHTML = '<span class="badge ' + (stop.stop_type === 'alternate' ? 'b-alt' : 'b-reg') + '">' + stop.stop_id + '</span> ' + stop.name + (stop.review ? ' <span class="badge b-rev">review</span>' : '');
-    lab.addEventListener('click', e => { if (e.target === lab) { map.flyTo([stop.lat, stop.lon], 11); markers[stop.stop_id].openPopup(); } });
+    lab.addEventListener('click', e => { if (e.target === lab) { map.flyTo([stop.lat, stop.lon], 11); markers[stop.stop_id].openPopup(); if (isMobile) setDrawer(false); } });
     row.appendChild(cb); row.appendChild(lab); list.appendChild(row);
   });
 });
