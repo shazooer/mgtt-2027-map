@@ -13,9 +13,13 @@ Features:
   VFW find-a-post (every Texas municipality ≥2,500 pop) plus Texas VFW district rosters;
   191 pins at street addresses, 41 at city centroids where only a PO Box was listed.
   Any post counts for MGTT Stop 25.
-- **Optional stop: Palo Duro Canyon** — CCC Overlook at the Visitor Center (Park Road 5) on the
-  Panhandle ride, with the dashed scenic-road descent to the canyon floor. Non-scoring (not an
-  MGTT stop).
+- **Optional detours** — dashed orange side routes with 🏜 pins, grouped per
+  route in the layer control (on by default): Palo Duro Canyon and Lake Meredith (Panhandle);
+  Grapevine Lake/Twin Coves (DFW West); Richland Chambers Lake (DFW South return); Inks Lake
+  Park Road 4, Guadalupe River Road (FM306) and Mason ranch roads (Hill Country); Davy Crockett
+  NF/FM1280 (East Texas); Persimmon Gap and Monahans Sandhills (Big Bend). Most add <~30 min
+  driving (see popups for added miles; Palo Duro's full scenic descent is longer). Non-scoring
+  (not MGTT stops, no points/checklist).
 - **Your starting point**: enter your own address/town and the loop routes' home legs and the
   season plans (stop order, estimated miles, day chunking, overnight suggestions) rebuild from
   there. Estimates use road-distance approximations; the exact BRouter tracks are for the
