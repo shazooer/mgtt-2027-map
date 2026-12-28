@@ -1577,7 +1577,8 @@ if (VFW_POSTS.length) {
   overlay['VFW posts in Texas (' + VFW_POSTS.length + ')'] = vfwGroup;
 }
 
-// Optional (non-scoring) stops (off by default; distinct pin + dashed route).
+// Optional (non-scoring) stops (on by default so the detour shows on its parent
+// route; distinct pin + dashed route, toggleable in the layer control).
 if (OPTIONAL_STOPS.length) {
   const optGroup = L.layerGroup();
   OPTIONAL_STOPS.forEach(o => {
@@ -1592,6 +1593,7 @@ if (OPTIONAL_STOPS.length) {
     optGroup.addLayer(m);
   });
   overlay['Optional stop: ' + OPTIONAL_STOPS.map(o => (o.title || o.id || '').split(': ').pop()).join(', ')] = optGroup;
+  optGroup.addTo(map);
 }
 
 // Mobile: sidebar becomes a slide-over drawer; layer control starts collapsed.
@@ -1687,7 +1689,7 @@ document.getElementById('unlocatedList').innerHTML = UNLOCATED.map(u =>
 document.getElementById('loopList').innerHTML = LOOPS.map(lp =>
   '<div>' + lp.title + ': <b>' + lp.distance_mi + ' mi</b>, ' + lp.stop_ids.length + ' stops (' + lp.stop_ids.join(', ') + ')</div>').join('')
   + (VFW_POSTS.length ? '<div><b>VFW posts in Texas</b>: ' + VFW_POSTS.length + ' posts — enable the ★ layer (top-right). Any post counts for MGTT Stop 25.</div>' : '')
-  + (OPTIONAL_STOPS.length ? '<div><b>Optional stop</b>: ' + OPTIONAL_STOPS.map(o => (o.title || o.id || '').replace('Optional stop: ', '')).join(', ') + ' — non-scoring, enable the 🏜 layer (top-right).</div>' : '');
+  + (OPTIONAL_STOPS.length ? '<div><b>Optional stop</b>: ' + OPTIONAL_STOPS.map(o => (o.title || o.id || '').replace('Optional stop: ', '')).join(', ') + ' — non-scoring; shown by default (🏜 layer, top-right).</div>' : '');
 
 // Public-map custom starting point: geocode an address in-browser, rebuild loop home-legs and
 // recompute season-plan ordering/miles/day-chunking (haversine x1.3 road estimates) from there.
