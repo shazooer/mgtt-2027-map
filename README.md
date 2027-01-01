@@ -26,7 +26,14 @@ Features:
   Plano start ("Reset to Plano" restores them).
 - **Tour Finisher progress**: the checklist counts regular + alternate stops toward the
   25-stop Tour Finisher (and 50-stop) target under the 2027 rules, with stop points.
-  Sponsor-receipt points are not tracked here.
+- **Sponsor receipt points (personal tracker, no upload)**: log a purchase amount +
+  optional date at any stop flagged "+purchase" (its slide text says "points for
+  purchases"); points are computed locally per official rules — $1.00–$49.99 = 5 pts,
+  $50+ = 10 pts, max 3 receipts per sponsor (lodging counts per day, up to 3) — and
+  added to the progress total. Stored only in your browser (localStorage). This does
+  **not** submit anything to MGTT: official credit still requires receipt photos in
+  the MGTT submission portal (receipts must be issued after you receive your flag,
+  show sponsor name/date/amount, and have your flag number written on them in ink).
 - **When to ride (2027)**: pick a month (Mar–Nov; the tour ends Nov 15, 2027) to see
   prime/caution/avoid guidance per region and loop — e.g. Big Bend in summer heat is
   flagged avoid. Stop popups note unverified hours where no hours are listed.
