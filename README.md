@@ -24,8 +24,22 @@ Features:
   season plans (stop order, estimated miles, day chunking, overnight suggestions) rebuild from
   there. Estimates use road-distance approximations; the exact BRouter tracks are for the
   Plano start ("Reset to Plano" restores them).
+- **Tour Finisher progress**: the checklist counts regular + alternate stops toward the
+  25-stop Tour Finisher (and 50-stop) target under the 2027 rules, with stop points.
+  Sponsor-receipt points are not tracked here.
+- **When to ride (2027)**: pick a month (Mar–Nov; the tour ends Nov 15, 2027) to see
+  prime/caution/avoid guidance per region and loop — e.g. Big Bend in summer heat is
+  flagged avoid. Stop popups note unverified hours where no hours are listed.
 
 Official tour site: https://motorcyclegrandtouroftexas.com
+
+## Disclaimer
+
+Unofficial planning map — not affiliated with Motorcycle Grand Tour of Texas, LLC.
+Routes are estimates; road and stop conditions change — verify before riding and
+ride within your ability. Using this map does not register you for the tour:
+complete the official liability waiver and registration at
+https://motorcyclegrandtouroftexas.com (waiver alone is not registration).
 
 ## Viewing
 
