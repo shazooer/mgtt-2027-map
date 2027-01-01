@@ -1368,6 +1368,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #backdrop{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.45);z-index:1090}
   #backdrop.show{display:block}
   .leaflet-popup-content-wrapper{max-width:78vw}
+  .leaflet-control-layers-expanded{overflow-y:auto;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);max-width:min(340px,80vw)}
   @media (max-width:760px){
     #sidebar{position:fixed;top:0;left:0;height:100vh;height:100dvh;width:min(85vw,320px);min-width:0;z-index:1100;transform:translateX(-105%);transition:transform .25s ease;border-right:1px solid #999;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 12px}
     #sidebar.open{transform:none;box-shadow:4px 0 18px rgba(0,0,0,.35)}
@@ -1673,7 +1674,9 @@ if (OPTIONAL_STOPS.length) {
   });
 }
 
-// Mobile: sidebar becomes a slide-over drawer; layer control starts collapsed.
+// Mobile: sidebar becomes a slide-over drawer. Layer control starts collapsed on
+// every screen size (desktop included) so the expanded checkbox panel never
+// covers the map on load; tap/click its toggle icon (top-right) to open it.
 const isMobile = window.matchMedia('(max-width: 760px)').matches;
 const sidebarEl = document.getElementById('sidebar');
 const backdropEl = document.getElementById('backdrop');
@@ -1682,7 +1685,7 @@ function setDrawer(open){ sidebarEl.classList.toggle('open', open); backdropEl.c
 menuBtnEl.addEventListener('click', () => setDrawer(!sidebarEl.classList.contains('open')));
 backdropEl.addEventListener('click', () => setDrawer(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
-L.control.layers(baseMaps, overlay, {collapsed: isMobile}).addTo(map);
+L.control.layers(baseMaps, overlay, {collapsed: true}).addTo(map);
 
 // When-to-ride month selector: ratings from ZONE_MONTH (scripts/season_rules.py).
 function monthOfTrip(trip){ const m = parseInt(String(trip.month || '').split('-').pop(), 10); return isNaN(m) ? 0 : m; }
